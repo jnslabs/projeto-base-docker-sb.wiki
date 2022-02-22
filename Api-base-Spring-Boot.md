@@ -123,7 +123,7 @@ docker build -f pgsbbaseapi.dockerfile -t jnsousa/pgsbbaseapi:1.0.0 .
 docker run --name "pgsbbaseapi" -p 5432:5432 -d jnsousa/pgsbbaseapi:1.0.0
 ```
 
-#$ Docker Compose
+# Docker Compose
 
 ```dockerfile
 version: "3.8"
