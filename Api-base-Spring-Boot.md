@@ -122,3 +122,56 @@ docker build -f pgsbbaseapi.dockerfile -t jnsousa/pgsbbaseapi:1.0.0 .
 ```
 docker run --name "pgsbbaseapi" -p 5432:5432 -d jnsousa/pgsbbaseapi:1.0.0
 ```
+
+#$ Docker Compose
+
+```dockerfile
+version: "3.8"
+
+services:
+  pgbaseapi:
+    build:
+      dockerfile: ./docker/pgsbbaseapi.dockerfile
+      context: .
+    image: jnsousa/pgsbbaseapi:1.0.0
+    container_name: pgsbbaseapi
+    ports:
+      - "5432"
+    networks:
+      - sbbase
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  api:
+    build:
+      dockerfile: ./docker/sbbaseapi.dockerfile
+      context: .
+    image: jnsousa/sbbaseapi:1.0.0
+    container_name: sbbaseapi
+    environment:
+      DB_HOST: pgbaseapi
+    ports:
+      - "8080:8080"
+    networks:
+      - sbbase
+    depends_on:
+      - pgbaseapi
+
+networks:
+  sbbase:
+    driver: bridge
+
+volumes:
+  pgdata:
+
+```
+
+## Build docker compose
+
+```shell
+docker compose build
+```
+
+## Executar o docker compose
+```shell
+docker compose up
+```
