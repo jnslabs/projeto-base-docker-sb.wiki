@@ -12,7 +12,7 @@ Testar o jar
 java -jar .\target\springdocker-0.0.1-SNAPSHOT.jar 
 ```
 
-2. Criar arquivo `Dockerfile`
+2. Criar arquivo `sbbaseapi.dockerfile`
 ```dockerfile
 FROM openjdk:11
 WORKDIR /app
@@ -24,32 +24,32 @@ ENTRYPOINT java -jar application.jar
 
 3. Build
 ```shell
-docker build -t jnsousa/springdocker .
+docker build -f sbbaseapi.dockerfile -t jnsousa/sbbase:1.0.0 .
 ```
 Verificar se image foi criada
 ```shell
 docker images
 REPOSITORY                   TAG         IMAGE ID       CREATED         SIZE
-jnsousa/springdocker         latest      25569890447b   2 minutes ago   680MB
+jnsousa/sbbase               1.0.0       674c66a772b9   4 hours ago     684MB
 ```
 
 4. Agora pode criar containers com essa imagem
 ```shell
-docker run --name springdockercontainer -p 8081:8080 jnsousa/springdocker
+docker run --name sbbbaseapi1 -p 8081:8080 jnsousa/sbbase:1.0.0
 ```
 Criar outro container
 ```shell
-docker run --name springdockercontainer2 -p 8082:8080 jnsousa/springdocker
+docker run --name sbbbaseapi2 -p 8082:8080 jnsousa/sbbase:1.0.0
 ```
 Listar os containes
 ```shell
 docker ps
 CONTAINER ID   IMAGE                  COMMAND                  CREATED              STATUS          PORTS                    NAMES
-da6ae2c54e25   jnsousa/springdocker   "/bin/sh -c 'java -j…"   57 seconds ago       Up 59 seconds   0.0.0.0:8082->8080/tcp   springdockercontainer2
-7f2fb65be58a   jnsousa/springdocker   "/bin/sh -c 'java -j…"   About a minute ago   Up 2 minutes    0.0.0.0:8081->8080/tcp   springdockercontainer
+da6ae2c54e25   jnsousa/sbbase:1.0.0   "/bin/sh -c 'java -j…"   57 seconds ago       Up 59 seconds   0.0.0.0:8082->8080/tcp   sbbbaseapi1
+7f2fb65be58a   jnsousa/sbbase:1.0.0   "/bin/sh -c 'java -j…"   About a minute ago   Up 2 minutes    0.0.0.0:8081->8080/tcp   sbbbaseapi2 
 ```
 
-## Gerar image docker com estagios
+## Gerar images docker com estágios
 <small>Processo de geração de imagem em estagio não será necessário executar o comando `.\mvnw clean package`.</small>
 
 1. Crie o arquivo `.dockerignore`
@@ -78,24 +78,26 @@ ENTRYPOINT java -jar application.jar
 
 3. Build
 ```shell
-docker build -t jnsousa/springdocker .
+docker build -f sbbaseapi.dockerfile -t jnsousa/sbbaseapi:1.0.0 .
 ```
 
 Verificar se criou a imagem
 ```shell
 docker images
 REPOSITORY                   TAG         IMAGE ID       CREATED              SIZE
-jnsousa/springdocker         latest      e8f34f0208f7   About a minute ago   680MB
+jnsousa/sbbaseapi            1.0.0       eded6e2ecd59   About a minute ago   703MB
 ```
 
 4. Agora pode criar containers com essa imagem
 ```shell
-docker run --name sdodoker -p 8081:8080 jnsousa/springdocker
+docker run --name sdodoker -p 8081:8080 jnsousa/sbbaseapi:1.0.0
 ```
 Criar outro container
 ```shell
-docker run --name sdodoker2 -p 8082:8080 jnsousa/springdocker
+docker run --name sbbaseapi -p 8080:8080 -e DB_HOST=http://192.168.15.142 jnsousa/sbbaseapi:1.0.0
 ```
+DB_HOST=http://192.168.15.142 ==> É IP maquina host
+
 
 # Enviar imagem para Dockerhub
 
@@ -106,7 +108,7 @@ Login Succeeded
 ```
 # Enviar imagem
 ```shell
-docker push jnsousa/springdocker
+docker push jnsousa/sbbbaseapi:1.0.0
 ```
 
 # Criar imagem Banco Dados
