@@ -125,7 +125,7 @@ docker run --name "pgsbbaseapi" -p 5432:5432 -d jnsousa/pgsbbaseapi:1.0.0
 
 # Docker Compose
 
-```dockerfile
+```yaml
 version: "3.8"
 
 services:
