@@ -108,3 +108,15 @@ Login Succeeded
 ```shell
 docker push jnsousa/springdocker
 ```
+
+# Criar imagem Banco Dados
+
+## Banco de Dados
+```
+docker build -f pgsbbaseapi.dockerfile -t jnsousa/pgsbbaseapi:1.0.0 .
+```
+
+## Criar container banco de dados
+```
+docker run --name "pgsbbaseapi" -p 5432:5432 -d jnsousa/pgsbbaseapi:1.0.0
+```
